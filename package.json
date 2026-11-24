@@ -1,24 +1,18 @@
 {
   "name": "oism-institute",
-  "version": "1.0.0",
-  "description": "Omega Institute of Sovereign Mastery (OISM.institute) — Hybrid Sovereign Origin & Edge Failover Platform",
-  "main": "server.js",
+  "version": "2.0.0",
+  "description": "Omega Institute of Sovereign Mastery — Institutional Website & Registrar Verification Portal",
+  "main": "scripts/serve.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "supervisor": "node supervisor.js",
+    "start": "node scripts/serve.js",
     "build": "node build-static.js",
-    "deploy:edge": "node build-static.js && npx wrangler deploy",
-    "d1:init": "npx wrangler d1 execute oism-db --remote --file=./schema.sql"
+    "registry": "node scripts/registry-cli.js"
   },
   "keywords": [
-    "oism",
     "omega-institute",
-    "sovereign-mastery",
-    "cloudflare-workers",
-    "cloudflare-d1",
-    "satire"
+    "academic-registry",
+    "higher-education"
   ],
-  "author": "Rev. Dr. Tim Shangle, Ph.D. (h.c.), D.S.M., OMP, CSA, FOI",
+  "author": "Omega Institute of Sovereign Mastery",
   "license": "UNLICENSED"
 }

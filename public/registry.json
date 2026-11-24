@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0.0",
+  "institution": "Omega Institute of Sovereign Mastery",
+  "latin_name": "Omega Institutum",
+  "motto": "Sapientia · Autonomia · Magisterium",
+  "updated_at": "2026-05-16T00:00:00Z",
+  "credentials": [
+    {
+      "serial_id": "OISM-2026-0118",
+      "aliases": [
+        "OISM-2027-OMEGA-0001",
+        "OISM-2027-Ω-0001",
+        "OISM-2026-0001"
+      ],
+      "recipient_name": "Tim Shangle",
+      "prefixes": "Dr.",
+      "post_nominals": "Ph.D. (h.c.), D.S.M., FOI, CSA, OMP",
+      "full_formatted_title": "Dr. Tim Shangle, Ph.D. (h.c.), D.S.M., FOI, CSA, OMP",
+      "degree_title": "Doctor of Philosophy, honoris causa",
+      "field_of_citation": "Interdisciplinary Systems Strategy, Applied Philosophy & Institutional Governance",
+      "citation_summary": "Conferred by vote of the Academic Senate in recognition of distinguished independent inquiry, systems architecture, institutional governance, and applied interdisciplinary synthesis.",
+      "session": "Spring Convocation 2026",
+      "issued_at": "2026-05-16",
+      "status": "Active — Verified in Good Standing",
+      "conferring_authority": "The Academic Senate & Board of Regents",
+      "honors_and_certifications": [
+        {
+          "code": "Ph.D. (h.c.)",
+          "title": "Doctor of Philosophy, honoris causa",
+          "category": "Honorary Doctoral Degree",
+          "conferred": "2026-05-16",
+          "standing": "Conferred — Permanent"
+        },
+        {
+          "code": "D.S.M.",
+          "title": "Doctor of Sovereign Mastery (honoris causa)",
+          "category": "Senior Doctoral Citation",
+          "conferred": "2026-05-16",
+          "standing": "Conferred — Permanent"
+        },
+        {
+          "code": "FOI",
+          "title": "Fellow of the Omega Institute",
+          "category": "Elected Collegial Fellowship",
+          "conferred": "2026-05-16",
+          "standing": "Active Life Fellow"
+        },
+        {
+          "code": "CSA",
+          "title": "Chartered Sovereign Allocator",
+          "category": "Executive Governance Certification",
+          "conferred": "2026-05-16",
+          "standing": "Active in Good Standing"
+        },
+        {
+          "code": "OMP",
+          "title": "Omega Mastery Practitioner",
+          "category": "Applied Systems Certification",
+          "conferred": "2026-05-16",
+          "standing": "Active in Good Standing"
+        }
+      ],
+      "sha256_hash": "453d301fb227b33e0314a88ceefa6c86e40a25ead62d0e0502cc727aebcafe44"
+    }
+  ]
+}

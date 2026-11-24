@@ -1,163 +1,88 @@
 /* ============================================================================
-   OISM.institute — Executive & Seminary Institutional Design System
-   Agency Polish Pass (Pentagram / Ologie / Area 17 Higher-Ed Retainer Standard)
-   References: Asbury Theological Seminary × Wharton / ABA Stonier Executive Ed
+   Omega Institute of Sovereign Mastery — University & Registrar Stylesheet
+   Palette: Deep Oxford Navy, Warm Archival Paper, Heritage Brass, Academic Burgundy
    ============================================================================ */
 
 :root {
-  --navy: #00204E;            /* Wharton / Stonier Heritage Navy */
-  --navy-deep: #001331;       /* Deep Archival Masthead Navy */
-  --navy-mid: #103263;        /* Rich Secondary Navy */
-  --crimson: #8B1E24;         /* Wharton Academic Crimson */
-  --crimson-dark: #681318;
-  --gold: #9A7B38;            /* Seminary Brass / Bullion */
-  --gold-bright: #C5A059;     /* Seal Foil Highlight */
-  --gold-tint: #F7F3E8;       /* Warm Parchment Tint */
-  --ivory: #FAF8F3;           /* Primary Archival Paper Surface */
+  --navy: #0F2537;
+  --navy-deep: #091926;
+  --paper: #FAF9F6;
+  --paper-alt: #F2EFE9;
   --white: #FFFFFF;
-  --slate-light: #F1F4F8;     /* Executive Gray-Blue Surface */
-  --border: #D8DFE6;          /* Precision Hairline Rule */
-  --border-strong: #B8C3CE;
-  --text-main: #1C2127;
-  --text-body: #333B44;
-  --text-muted: #5A6470;
+  --gold: #9A7D46;
+  --gold-tint: #F6F2E7;
+  --burgundy: #7C2529;
+  --text: #1D242B;
+  --text-body: #3B444E;
+  --text-muted: #5E6873;
+  --border: #D8DDE3;
   --success: #1B5E3A;
-  --font-serif: 'Libre Baskerville', 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --font-display: 'EB Garamond', 'Libre Baskerville', Georgia, serif;
+  --success-bg: #EDF6F0;
+  --success-border: #B5D8C1;
+  --font-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-garamond: 'EB Garamond', Georgia, serif;
   --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Courier New', Courier, monospace;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--ivory);
-  color: var(--text-main);
+  background-color: var(--paper);
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
 }
 
 body {
-  background-color: var(--ivory);
-  color: var(--text-main);
+  background-color: var(--paper);
+  color: var(--text);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-a {
-  color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.15s ease;
-}
+a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--burgundy); }
 
-a:hover {
-  color: var(--crimson);
-}
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
-.container {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 0 28px;
-}
-
-/* ----------------------------------------------------------------------------
-   1. SINGLE-ROW INSTITUTIONAL AUDIENCE GATEWAY BAR (Asbury / Wharton Top Bar)
-   ---------------------------------------------------------------------------- */
+/* 1. Top Utility Bar & Sticky Masthead */
 .utility-bar {
   background-color: var(--navy-deep);
-  color: #C8D3E0;
+  color: #CBD5E1;
   font-size: 12px;
-  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+  border-bottom: 1px solid rgba(154, 125, 70, 0.35);
 }
 
-.utility-container {
-  max-width: 1220px;
+.utility-inner {
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 28px;
-  min-height: 36px;
+  padding: 7px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
 }
 
-.utility-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.utility-motto { font-family: var(--font-garamond); font-style: italic; font-size: 13.5px; color: #E6D8B8; }
 
-.node-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-right: 12px;
-  border-right: 1px solid rgba(255, 255, 255, 0.18);
-  font-weight: 600;
-  color: #E2C686;
-}
+.utility-links { display: flex; gap: 18px; list-style: none; }
+.utility-links a { color: #CBD5E1; text-decoration: none; font-weight: 500; font-size: 12px; }
+.utility-links a:hover { color: var(--white); text-decoration: underline; }
 
-.node-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #38A169;
-  box-shadow: 0 0 6px rgba(56, 161, 105, 0.8);
-}
-
-.node-dot.edge {
-  background-color: #D4AF37;
-  box-shadow: 0 0 6px rgba(212, 175, 55, 0.8);
-}
-
-.utility-links {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  list-style: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.utility-links a {
-  color: #D0DBE7;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 11.5px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.utility-links a:hover {
-  color: #FFFFFF;
-}
-
-/* ----------------------------------------------------------------------------
-   2. PRIMARY HERALDIC MASTHEAD (Single-Line Nav & Engraved Seal)
-   ---------------------------------------------------------------------------- */
-.institutional-header {
+.masthead {
   background-color: var(--white);
-  border-bottom: 3px solid var(--gold);
-  box-shadow: 0 2px 10px rgba(0, 20, 50, 0.06);
+  border-bottom: 2px solid var(--gold);
   position: sticky;
   top: 0;
-  z-index: 900;
+  z-index: 100;
+  box-shadow: 0 1px 6px rgba(9, 25, 38, 0.05);
 }
 
-.header-main {
-  max-width: 1220px;
+.masthead-inner {
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 14px 28px;
+  padding: 14px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -173,1285 +98,356 @@ a:hover {
   flex-shrink: 0;
 }
 
-.heraldic-seal-svg {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-}
+.seal-svg { width: 50px; height: 50px; flex-shrink: 0; }
+.brand-text { display: flex; flex-direction: column; }
+.brand-latin { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.brand-title { font-family: var(--font-serif); font-size: 18.5px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.brand-sub { font-family: var(--font-garamond); font-style: italic; font-size: 13px; color: var(--text-muted); }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-super {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-  font-weight: 700;
-  margin-bottom: 1px;
-}
-
-.brand-title {
-  font-family: var(--font-serif);
-  font-size: 19.5px;
-  font-weight: 700;
+.nav-toggle {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--border);
   color: var(--navy);
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.brand-subtitle {
-  font-family: var(--font-display);
-  font-style: italic;
+  padding: 6px 12px;
   font-size: 13px;
-  color: var(--text-muted);
-  white-space: nowrap;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 2px;
 }
 
-.primary-nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  flex-wrap: nowrap;
-}
-
+.primary-nav { display: flex; align-items: center; gap: 24px; }
 .primary-nav a {
   color: var(--navy);
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
-  white-space: nowrap;
   padding: 6px 0;
   border-bottom: 2px solid transparent;
-  transition: all 0.15s ease;
+  white-space: nowrap;
 }
+.primary-nav a:hover, .primary-nav a.active { color: var(--burgundy); border-bottom-color: var(--burgundy); }
 
-.primary-nav a:hover {
-  color: var(--crimson);
-  border-bottom-color: var(--crimson);
-}
-
-.nav-btn-inquire {
-  background-color: var(--crimson) !important;
-  color: var(--white) !important;
-  padding: 9px 16px !important;
-  border-radius: 2px;
-  font-size: 12.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border: 1px solid var(--crimson-dark) !important;
-  box-shadow: 0 1px 3px rgba(139, 30, 36, 0.25);
-}
-
-.nav-btn-inquire:hover {
-  background-color: var(--navy) !important;
-  border-color: var(--navy) !important;
-}
-
-/* ----------------------------------------------------------------------------
-   3. BREADCRUMB & CATALOG IDENTIFIER BAR
-   ---------------------------------------------------------------------------- */
-.breadcrumb-bar {
-  background-color: var(--slate-light);
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.breadcrumb-inner {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 9px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.breadcrumb-trail a {
-  color: var(--navy);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.breadcrumb-trail a:hover {
-  text-decoration: underline;
-}
-
-.breadcrumb-sep {
-  margin: 0 7px;
-  color: #9AA5B1;
-}
-
-/* ----------------------------------------------------------------------------
-   4. ARCHITECTURAL HERO & STONIER PROGRAM OVERVIEW
-   ---------------------------------------------------------------------------- */
-.program-hero {
-  position: relative;
-  background-color: var(--navy-deep);
-  background-image:
-    radial-gradient(circle at 82% 22%, rgba(197, 160, 89, 0.16) 0%, transparent 48%),
-    linear-gradient(135deg, #001738 0%, #002352 55%, #00122B 100%);
+.primary-nav a.nav-cta {
+  background-color: var(--navy);
   color: var(--white);
-  border-bottom: 4px solid var(--gold);
-  padding: 52px 0 56px;
-  overflow: hidden;
+  padding: 8px 16px;
+  border-radius: 2px;
+  border: 1px solid var(--navy);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.primary-nav a.nav-cta:hover, .primary-nav a.nav-cta.active {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--white);
 }
 
-/* Subtle Architectural Engraving Watermark in Hero Background */
-.program-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  pointer-events: none;
+/* 2. Hero & Inner Page Headers */
+.hero {
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 100%);
+  color: var(--white);
+  border-bottom: 3px solid var(--gold);
+  padding: 64px 0 68px;
 }
 
-.hero-layout {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 44px;
-  align-items: start;
-}
+.hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; align-items: start; }
 
-.program-category-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.kicker-label {
+  display: inline-block;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: #E8CF92;
-  background: rgba(197, 160, 89, 0.14);
-  border: 1px solid rgba(197, 160, 89, 0.4);
-  padding: 5px 12px;
-  margin-bottom: 16px;
+  letter-spacing: 0.14em;
+  color: #E2CFA8;
+  margin-bottom: 14px;
 }
 
-.program-hero h1 {
+.hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 2.85vw, 2.5rem);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
   font-weight: 700;
   line-height: 1.24;
-  color: var(--white);
   margin-bottom: 18px;
-  letter-spacing: -0.01em;
-}
-
-.program-lead {
-  font-size: 1.05rem;
-  line-height: 1.68;
-  color: #DCE4EE;
-  margin-bottom: 24px;
-}
-
-.program-lead a {
-  color: #E8CF92;
-}
-
-/* Wharton / Stonier 4-Column At-a-Glance Strip */
-.at-a-glance-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-top: 2px solid var(--gold-bright);
-  margin-bottom: 24px;
-}
-
-.glance-cell {
-  padding: 15px 16px;
-  border-right: 1px solid rgba(255, 255, 255, 0.13);
-}
-
-.glance-cell:last-child {
-  border-right: none;
-}
-
-.glance-label {
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #B4C3D4;
-  margin-bottom: 4px;
-  font-weight: 600;
-}
-
-.glance-value {
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
-  font-weight: 700;
   color: var(--white);
-  white-space: nowrap;
 }
 
-.glance-note {
-  font-size: 11.5px;
-  color: #CBD5E0;
-  margin-top: 2px;
-}
+.hero-lead { font-size: 1.06rem; line-height: 1.7; color: #DCE3EB; margin-bottom: 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Right Column: Official Admissions Committee Dossier Card */
-.admissions-summary-card {
+.hero-sidebar {
   background-color: var(--white);
-  color: var(--text-main);
-  border: 1px solid var(--border-strong);
-  border-top: 4px solid var(--crimson);
-  box-shadow: 0 12px 32px rgba(0, 10, 28, 0.28);
-  padding: 26px 26px 24px;
-}
-
-.summary-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-}
-
-.summary-card-title {
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
-  color: var(--navy);
-  font-weight: 700;
-}
-
-.summary-card-sub {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-.cohort-status-row {
-  background-color: var(--gold-tint);
-  border: 1px solid #DFD3B6;
-  border-left: 4px solid var(--gold);
-  padding: 11px 14px;
-  font-size: 12.5px;
-  color: #3E3011;
-  margin-bottom: 16px;
-  line-height: 1.5;
-}
-
-.countdown-label {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--navy);
-  margin-bottom: 8px;
-}
-
-.countdown-table {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--border-strong);
-  background-color: var(--slate-light);
-  margin-bottom: 16px;
-  text-align: center;
-}
-
-.cd-item {
-  padding: 10px 4px;
-  border-right: 1px solid var(--border);
-}
-
-.cd-item:last-child {
-  border-right: none;
-}
-
-.cd-number {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.1;
-}
-
-.cd-caption {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin-top: 3px;
-}
-
-.socratic-epigraph {
-  font-family: var(--font-display);
-  font-size: 13.5px;
-  font-style: italic;
-  color: var(--text-body);
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-  margin-top: 14px;
-  line-height: 1.5;
-}
-
-.statutory-notice-panel {
-  margin-top: 24px;
-  background-color: rgba(0, 12, 30, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-left: 4px solid var(--gold-bright);
-  padding: 15px 18px;
-  font-size: 12.5px;
-  color: #DCE4EE;
-  line-height: 1.58;
-}
-
-/* ----------------------------------------------------------------------------
-   5. INSTITUTIONAL RECOGNITION & BENCHMARK RIBBON (Agency Credibility Strip)
-   ---------------------------------------------------------------------------- */
-.trust-ribbon {
-  background-color: var(--gold-tint);
-  border-bottom: 1px solid #E2D9C3;
-  padding: 18px 0;
-}
-
-.trust-ribbon-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  align-items: center;
-}
-
-.trust-metric {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-right: 1px solid #DFD5BC;
-  padding-right: 16px;
-}
-
-.trust-metric:last-child {
-  border-right: none;
-}
-
-.trust-icon {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--gold);
-  background-color: var(--white);
-  color: var(--navy);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 15px;
-  flex-shrink: 0;
-}
-
-.trust-text strong {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 13.5px;
-  color: var(--navy);
-}
-
-.trust-text span {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-/* ----------------------------------------------------------------------------
-   6. STICKY PROGRAM SUB-NAVIGATION TABS
-   ---------------------------------------------------------------------------- */
-.program-subnav {
-  background-color: var(--white);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-}
-
-.subnav-list {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 0 28px;
-  display: flex;
-  list-style: none;
-  overflow-x: auto;
-}
-
-.subnav-list li a {
-  display: block;
-  padding: 14px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  text-decoration: none;
-  border-bottom: 3px solid transparent;
-  white-space: nowrap;
-}
-
-.subnav-list li a:hover {
-  color: var(--navy);
-  border-bottom-color: var(--navy);
-  background-color: var(--ivory);
-}
-
-/* ----------------------------------------------------------------------------
-   7. CHANCELLOR'S WELCOME & THE 12-MINUTE PEDAGOGICAL ARCHITECTURE
-   ---------------------------------------------------------------------------- */
-.editorial-two-col {
-  display: grid;
-  grid-template-columns: 1.05fr 1.25fr;
-  gap: 44px;
-  align-items: start;
-}
-
-.chancellor-welcome-card {
-  background-color: var(--ivory);
-  border: 1px solid var(--border-strong);
-  border-top: 4px solid var(--navy);
-  padding: 30px 28px;
-  position: relative;
-}
-
-.chancellor-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-bottom: 18px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-}
-
-.chancellor-monogram {
-  width: 62px;
-  height: 62px;
-  background-color: var(--navy);
-  border: 2px solid var(--gold);
-  color: #E8CF92;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.dropcap-p::first-letter {
-  float: left;
-  font-family: var(--font-serif);
-  font-size: 2.85rem;
-  line-height: 0.85;
-  margin-right: 12px;
-  margin-top: 4px;
-  color: var(--navy);
-  font-weight: 700;
-}
-
-.curriculum-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.timeline-step {
-  background-color: var(--white);
-  border: 1px solid var(--border-strong);
-  border-left: 4px solid var(--navy);
-  padding: 20px 22px;
-  display: grid;
-  grid-template-columns: 126px 1fr;
-  gap: 18px;
-  align-items: start;
-}
-
-.timeline-step:nth-child(2) {
-  border-left-color: var(--gold);
-}
-
-.timeline-step:nth-child(3) {
-  border-left-color: var(--crimson);
-}
-
-.step-minute-badge {
-  background-color: var(--slate-light);
+  color: var(--text);
   border: 1px solid var(--border);
-  padding: 10px 8px;
-  text-align: center;
+  border-top: 4px solid var(--gold);
+  padding: 26px 24px;
+  box-shadow: 0 8px 24px rgba(9, 25, 38, 0.22);
 }
 
-.step-minute-num {
-  font-family: var(--font-serif);
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: var(--navy);
-  display: block;
-  white-space: nowrap;
+.hero-sidebar h2 { font-family: var(--font-serif); font-size: 1.1rem; color: var(--navy); margin-bottom: 10px; }
+.hero-sidebar p { font-size: 14px; color: var(--text-body); margin-bottom: 14px; line-height: 1.55; }
+
+.sidebar-list { list-style: none; border-top: 1px solid var(--border); padding-top: 12px; font-size: 13.5px; }
+.sidebar-list li { padding: 7px 0; border-bottom: 1px solid #ECEFF2; color: var(--text-body); }
+.sidebar-list li strong { color: var(--navy); }
+
+.page-banner {
+  background-color: var(--navy);
+  color: var(--white);
+  border-bottom: 3px solid var(--gold);
+  padding: 40px 0 42px;
 }
 
-.step-minute-sub {
-  font-size: 10px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-  display: block;
-  margin-top: 2px;
-}
+.breadcrumb { font-size: 12.5px; color: #C2CEDB; margin-bottom: 10px; }
+.breadcrumb a { color: #E2CFA8; text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.page-banner h1 { font-family: var(--font-serif); font-size: clamp(1.7rem, 2.8vw, 2.25rem); margin-bottom: 8px; }
+.page-banner p { font-size: 1rem; color: #D8E0E8; max-width: 760px; }
 
-/* ----------------------------------------------------------------------------
-   8. COMMON SECTIONS, BUTTONS & TABLES
-   ---------------------------------------------------------------------------- */
-.section-block {
-  padding: 68px 0;
-  border-bottom: 1px solid var(--border);
-  background-color: var(--white);
-  scroll-margin-top: 90px;
-}
-
-.section-block.alt-bg {
-  background-color: var(--ivory);
-}
-
-.section-block.slate-bg {
-  background-color: var(--slate-light);
-}
-
-.section-header {
-  margin-bottom: 34px;
-  border-bottom: 2px solid var(--navy);
-  padding-bottom: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.section-header-left {
-  max-width: 820px;
-}
-
-.section-kicker {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--crimson);
-  margin-bottom: 6px;
-}
-
-.section-title {
-  font-family: var(--font-serif);
-  font-size: 1.9rem;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.25;
-}
-
-.section-lead {
-  font-size: 1.02rem;
-  color: var(--text-body);
-  margin-top: 8px;
-  line-height: 1.6;
-}
-
-.btn-institutional,
-.btn-brutal {
+/* 3. Buttons & Sections */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  padding: 10px 20px;
   font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 11px 22px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
   border-radius: 2px;
   border: 1px solid var(--navy);
   background-color: var(--navy);
   color: var(--white);
   cursor: pointer;
-  text-decoration: none;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
+.btn:hover { background-color: var(--burgundy); border-color: var(--burgundy); color: var(--white); }
 
-.btn-institutional:hover,
-.btn-brutal:hover {
-  background-color: var(--crimson);
-  border-color: var(--crimson);
-  color: var(--white);
-}
+.btn-gold { background-color: var(--gold); border-color: var(--gold); color: var(--white); }
+.btn-gold:hover { background-color: #826736; border-color: #826736; color: var(--white); }
 
-.btn-institutional.secondary,
-.btn-brutal.secondary {
+.btn-outline { background-color: var(--white); border-color: var(--border); color: var(--navy); }
+.btn-outline:hover { background-color: var(--paper-alt); border-color: var(--navy); color: var(--navy); }
+
+.btn-outline-light { background-color: transparent; border-color: rgba(255, 255, 255, 0.42); color: var(--white); }
+.btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.1); border-color: var(--white); color: var(--white); }
+
+.section { padding: 60px 0; border-bottom: 1px solid var(--border); background-color: var(--white); scroll-margin-top: 86px; }
+.section.paper { background-color: var(--paper); }
+.section.paper-alt { background-color: var(--paper-alt); }
+
+.section-head { margin-bottom: 30px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.section-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--burgundy); margin-bottom: 6px; }
+.section-title { font-family: var(--font-serif); font-size: 1.75rem; color: var(--navy); line-height: 1.25; }
+.section-desc { font-size: 1rem; color: var(--text-muted); margin-top: 6px; max-width: 780px; }
+
+/* 4. Cards, Callouts & Academic Process */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+.card {
   background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  padding: 24px;
+}
+.card h3 { font-family: var(--font-serif); font-size: 1.12rem; color: var(--navy); margin-bottom: 10px; line-height: 1.35; }
+.card p { font-size: 14.5px; color: var(--text-body); line-height: 1.6; }
+.card-meta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 8px; display: block; }
+
+.callout-box {
+  background-color: var(--gold-tint);
+  border: 1px solid #DFD5BC;
+  border-left: 4px solid var(--gold);
+  padding: 18px 22px;
+  font-size: 14.5px;
+  color: var(--text-body);
+}
+
+.epigraph {
+  font-family: var(--font-garamond);
+  font-style: italic;
+  font-size: 1.15rem;
   color: var(--navy);
-  border: 1px solid var(--border-strong);
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+  background-color: var(--paper);
+  margin: 16px 0;
 }
 
-.btn-institutional.secondary:hover,
-.btn-brutal.secondary:hover {
-  background-color: var(--slate-light);
-  border-color: var(--navy);
-  color: var(--navy);
-}
-
-.btn-institutional.crimson,
-.btn-brutal.amber {
-  background-color: var(--crimson);
-  border-color: var(--crimson-dark);
-  color: var(--white);
-}
-
-.btn-institutional.crimson:hover,
-.btn-brutal.amber:hover {
-  background-color: var(--navy);
-  border-color: var(--navy);
-}
-
-.taxonomy-table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border-strong);
+.process-step {
   background-color: var(--white);
-  box-shadow: 0 2px 8px rgba(0, 20, 50, 0.04);
-  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  padding: 22px 20px;
 }
+.step-num { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 700; color: var(--burgundy); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; display: block; }
+.process-step h3 { font-family: var(--font-serif); font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+.process-step p { font-size: 14px; color: var(--text-body); }
 
-.brutal-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 14px;
-}
-
-.brutal-table th {
+/* 5. Academic Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); background-color: var(--white); margin-bottom: 24px; }
+.academic-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.academic-table th {
   background-color: var(--navy);
   color: var(--white);
-  font-family: var(--font-sans);
   font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  padding: 14px 18px;
-  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 13px 16px;
 }
+.academic-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-body); }
+.academic-table tr:last-child td { border-bottom: none; }
+.academic-table tr:nth-child(even) td { background-color: #FAFBFD; }
 
-.brutal-table td {
-  padding: 15px 18px;
-  border-bottom: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  vertical-align: top;
-  color: var(--text-body);
-}
-
-.brutal-table tr:nth-child(even) td {
-  background-color: #FAFBFD;
-}
-
-.badge-code {
+.code-pill {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 13px;
   color: var(--navy);
   background-color: var(--gold-tint);
-  border: 1px solid #D5C7A3;
-  padding: 4px 10px;
+  border: 1px solid #DFD5BC;
+  padding: 3px 9px;
   display: inline-block;
   white-space: nowrap;
 }
 
-.conferral-banner {
-  background-color: var(--gold-tint);
-  border: 1px solid #DFD3B6;
-  border-left: 4px solid var(--gold);
-  padding: 16px 22px;
-  margin-bottom: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 14px;
+/* 6. Registrar Search & Verification Transcript */
+.registrar-panel {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  padding: 28px;
 }
 
-.conferral-banner code {
-  font-family: var(--font-serif);
+.search-form { display: flex; gap: 10px; }
+.form-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid #BDC5CE;
+  border-radius: 2px;
+  font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 700;
-  color: var(--navy);
+  color: var(--text);
   background-color: var(--white);
-  padding: 6px 14px;
-  border: 1px solid #D5C7A3;
 }
+.form-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 2px rgba(15, 37, 55, 0.12); }
 
-/* ----------------------------------------------------------------------------
-   9. INSTITUTIONAL FEE-WAIVER & SUBSIDY ENGINE
-   ---------------------------------------------------------------------------- */
-.voucher-engine-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 28px;
+.transcript {
   margin-top: 24px;
-}
-
-.scarcity-card,
-.voucher-form-card {
-  background-color: var(--white);
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--navy);
-  box-shadow: 0 2px 10px rgba(0, 20, 50, 0.04);
+  border: 1px solid var(--border);
+  background-color: var(--paper);
   padding: 28px;
 }
 
-.voucher-form-card {
-  border-top-color: var(--crimson);
-}
-
-.scarcity-input-group {
-  display: flex;
-  gap: 10px;
-  margin: 14px 0;
-}
-
-.brutal-input,
-.brutal-select,
-.brutal-textarea {
-  width: 100%;
-  padding: 10px 13px;
-  border: 1px solid var(--border-strong);
-  border-radius: 2px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  background-color: var(--white);
-  color: var(--text-main);
-  outline: none;
-}
-
-.brutal-input:focus,
-.brutal-select:focus,
-.brutal-textarea:focus {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 2px rgba(0, 32, 78, 0.12);
-}
-
-.scarcity-result-box {
-  border: 1px solid #D5C7A3;
-  border-left: 4px solid var(--crimson);
-  background-color: var(--gold-tint);
-  padding: 15px 18px;
-  font-size: 13.5px;
-  margin-top: 14px;
-  color: var(--text-main);
-}
-
-.form-field {
-  margin-bottom: 14px;
-}
-
-.form-field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--navy);
-  margin-bottom: 5px;
-}
-
-.chip-btn {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 11px;
-  background-color: var(--slate-light);
-  color: var(--navy);
-  border: 1px solid var(--border-strong);
-  border-radius: 2px;
-  cursor: pointer;
-}
-
-.chip-btn:hover {
-  background-color: #E2E8F0;
-}
-
-/* ----------------------------------------------------------------------------
-   10. BOARD OF TRUSTEES FINANCIAL STEWARDSHIP & ENDOWMENT REPORT
-   ---------------------------------------------------------------------------- */
-.endowment-report-frame {
-  background-color: var(--white);
-  border: 1px solid var(--border-strong);
-  border-top: 4px solid var(--gold);
-  box-shadow: 0 4px 16px rgba(0, 20, 50, 0.05);
-  padding: 32px;
-}
-
-.benchmark-cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-bottom: 28px;
-}
-
-.bench-card {
-  background-color: var(--ivory);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--navy);
-  padding: 18px;
-}
-
-.bench-card.oism-highlight {
-  background-color: var(--gold-tint);
-  border-color: #D5C7A3;
-  border-top: 3px solid var(--gold);
-}
-
-.bench-title {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.bench-stat {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 6px;
-}
-
-.bench-desc {
-  font-size: 12.5px;
-  color: var(--text-body);
-  line-height: 1.5;
-}
-
-.moon-interactive-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 28px;
-  align-items: stretch;
-}
-
-.sliders-panel {
-  background-color: var(--slate-light);
-  border: 1px solid var(--border);
-  padding: 24px;
-}
-
-.slider-item {
-  margin-bottom: 18px;
-}
-
-.slider-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--navy);
-  margin-bottom: 6px;
-}
-
-.slider-val {
-  color: var(--crimson);
-  font-weight: 700;
-}
-
-input[type="range"].oism-slider {
-  width: 100%;
-  accent-color: var(--navy);
-  height: 6px;
-  cursor: pointer;
-}
-
-.moon-readout-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.readout-box {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  padding: 12px 14px;
-}
-
-.readout-label {
-  font-size: 10.5px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-}
-
-.readout-num {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin-top: 3px;
-}
-
-.readout-num.gold {
-  color: var(--crimson);
-}
-
-.chart-panel {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-/* ----------------------------------------------------------------------------
-   11. HISTORICAL HERITAGE & GOVERNANCE CHARTER (3 COLUMNS)
-   ---------------------------------------------------------------------------- */
-.manifesto-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.manifesto-card {
-  background-color: var(--white);
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--navy);
-  box-shadow: 0 2px 8px rgba(0, 20, 50, 0.04);
-  padding: 28px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.manifesto-num {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--gold);
-  margin-bottom: 8px;
-  display: block;
-}
-
-.manifesto-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: var(--navy);
-  margin-bottom: 12px;
-  line-height: 1.3;
-}
-
-.manifesto-quote {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 14.5px;
-  color: var(--text-body);
-  padding: 12px 16px;
-  border-left: 3px solid var(--gold);
-  background-color: var(--ivory);
-  margin: 12px 0;
-}
-
-/* ----------------------------------------------------------------------------
-   12. OFFICE OF THE REGISTRAR — CREDENTIAL VERIFICATION (/verify)
-   ---------------------------------------------------------------------------- */
-.verify-console {
-  background-color: var(--white);
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--navy);
-  box-shadow: 0 4px 16px rgba(0, 20, 50, 0.05);
-  padding: 30px;
-}
-
-.verify-search-bar {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.dossier-output {
-  border: 1px solid var(--border-strong);
-  background-color: var(--ivory);
-  padding: 28px;
-}
-
-.dossier-seal-header {
+.transcript-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 16px;
-  border-bottom: 1px solid var(--border-strong);
   padding-bottom: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
 }
 
-.status-verified-pill {
-  background-color: #EBF5EE;
+.transcript-head h2 { font-family: var(--font-serif); font-size: 1.55rem; color: var(--navy); margin-top: 4px; }
+
+.verified-badge {
+  background-color: var(--success-bg);
   color: var(--success);
-  font-size: 12px;
+  border: 1px solid var(--success-border);
+  font-size: 12.5px;
   font-weight: 700;
   padding: 6px 12px;
-  border: 1px solid #A3C9B0;
   border-radius: 2px;
 }
 
-.dossier-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  font-size: 13.5px;
-}
+.meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+.meta-item { background-color: var(--white); border: 1px solid var(--border); padding: 12px 14px; }
+.meta-item.full { grid-column: 1 / -1; }
+.meta-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 3px; }
+.meta-val { font-size: 14.5px; font-weight: 600; color: var(--navy); word-break: break-word; }
+.meta-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--text-body); word-break: break-all; }
 
-.dossier-field {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  padding: 12px 16px;
-}
+.transcript-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-top: 20px; }
+.diploma-preview { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; }
+.diploma-preview canvas { width: 100%; max-width: 880px; height: auto; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(9, 25, 38, 0.12); }
 
-.dossier-field.full {
-  grid-column: 1 / -1;
-}
-
-.dossier-label {
-  font-size: 11px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 4px;
-  font-weight: 600;
-}
-
-.dossier-val {
-  font-weight: 600;
-  color: var(--navy);
-  word-break: break-all;
-}
-
-/* ----------------------------------------------------------------------------
-   13. DOCKED BOTTOM-RIGHT ADMISSIONS CONCIERGE TAB (Never Overlaps Hero Text)
-   ---------------------------------------------------------------------------- */
-.scribe-fab {
-  position: fixed;
-  bottom: 0;
-  right: 28px;
-  z-index: 1000;
-  background-color: var(--navy-deep);
-  color: var(--white);
-  border: 1px solid var(--gold);
-  border-bottom: none;
-  border-radius: 4px 4px 0 0;
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.18);
-  padding: 10px 18px;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 12.5px;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.scribe-fab:hover {
-  background-color: var(--crimson);
-}
-
-.scribe-drawer {
-  position: fixed;
-  bottom: 42px;
-  right: 28px;
-  width: 390px;
-  max-width: calc(100vw - 32px);
-  height: 500px;
-  max-height: calc(100vh - 110px);
-  background-color: var(--white);
-  border: 1px solid var(--border-strong);
-  border-top: 4px solid var(--navy);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  z-index: 1001;
-  display: none;
-  flex-direction: column;
-}
-
-.scribe-drawer.open {
-  display: flex;
-}
-
-.scribe-drawer-header {
-  background-color: var(--navy);
-  color: var(--white);
-  padding: 14px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.scribe-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 16px;
-  background-color: var(--ivory);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 13.5px;
-}
-
-.msg-bubble {
-  padding: 11px 14px;
-  border-radius: 3px;
-  max-width: 90%;
-  line-height: 1.5;
-}
-
-.msg-bubble.bot {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  align-self: flex-start;
-  color: var(--text-main);
-}
-
-.msg-bubble.user {
-  background-color: var(--navy);
-  color: var(--white);
-  align-self: flex-end;
-}
-
-.scribe-quick-chips {
-  display: flex;
-  gap: 6px;
-  padding: 8px 12px;
-  background-color: var(--slate-light);
-  border-top: 1px solid var(--border);
-  overflow-x: auto;
-}
-
-.scribe-input-row {
-  display: flex;
-  border-top: 1px solid var(--border-strong);
-}
-
-.scribe-input-row input {
-  flex: 1;
-  border: none;
-  padding: 12px 14px;
-  font-family: var(--font-sans);
-  font-size: 13.5px;
-  outline: none;
-}
-
-.scribe-input-row button {
-  background-color: var(--navy);
-  color: var(--white);
-  border: none;
-  padding: 0 18px;
-  font-weight: 600;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-/* ----------------------------------------------------------------------------
-   14. MULTI-COLUMN ACADEMIC FOOTER & STATUTORY DISCLOSURES
-   ---------------------------------------------------------------------------- */
+/* 7. Footer */
 .site-footer {
   background-color: var(--navy-deep);
-  color: #C9D3DF;
-  padding: 60px 0 56px;
+  color: #C4D0DC;
+  padding: 52px 0 42px;
   font-size: 13.5px;
-  border-top: 4px solid var(--gold);
+  border-top: 3px solid var(--gold);
 }
 
-.footer-columns {
+.footer-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 32px;
-  padding-bottom: 36px;
+  gap: 28px;
+  padding-bottom: 30px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.footer-col h4 {
-  font-family: var(--font-serif);
-  color: var(--white);
-  font-size: 15px;
-  margin-bottom: 14px;
-}
+.footer-col h4 { font-family: var(--font-serif); color: var(--white); font-size: 14.5px; margin-bottom: 12px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 7px; }
+.footer-col a { color: #C4D0DC; text-decoration: none; }
+.footer-col a:hover { color: var(--white); text-decoration: underline; }
 
-.footer-col ul {
-  list-style: none;
+.footer-status {
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: #9FB0C2;
+  line-height: 1.6;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
+.footer-status a { color: #E2CFA8; }
 
-.footer-col ul li {
-  margin-bottom: 8px;
-}
-
-.footer-col ul li a {
-  color: #C9D3DF;
-  text-decoration: none;
-}
-
-.footer-col ul li a:hover {
-  color: var(--white);
-  text-decoration: underline;
-}
-
-.legal-guardrail-box {
-  background-color: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 20px 24px;
-  margin-top: 28px;
-  font-size: 12px;
-  line-height: 1.65;
-  color: #A8B5C4;
-}
-
-.legal-guardrail-box a {
-  color: #E2C686;
-}
-
-@media (max-width: 1080px) {
-  .hero-layout,
-  .editorial-two-col,
-  .voucher-engine-grid,
-  .moon-interactive-grid,
-  .manifesto-grid,
-  .footer-columns {
-    grid-template-columns: 1fr;
-  }
-  .benchmark-cards,
-  .trust-ribbon-grid,
-  .at-a-glance-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 760px) {
-  .primary-nav,
-  .utility-links {
+/* 8. Responsive & Print Rules */
+@media (max-width: 920px) {
+  .container { padding: 0 16px; }
+  .masthead-inner { padding: 12px 16px; gap: 10px; }
+  .brand-lockup { flex-shrink: 1; min-width: 0; gap: 10px; }
+  .brand-text { min-width: 0; }
+  .seal-svg { width: 38px; height: 38px; }
+  .brand-title { font-size: 14.5px; line-height: 1.25; }
+  .brand-sub { font-size: 11.5px; }
+  .hero-grid, .grid-3, .grid-2, .grid-4, .footer-grid { grid-template-columns: 1fr; }
+  .utility-bar { display: none; }
+  .nav-toggle { display: inline-block; flex-shrink: 0; }
+  .primary-nav {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    border-bottom: 2px solid var(--gold);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 24px 18px;
+    gap: 10px;
+    box-shadow: 0 6px 16px rgba(9, 25, 38, 0.1);
   }
-  .benchmark-cards,
-  .trust-ribbon-grid,
-  .at-a-glance-grid,
-  .dossier-grid {
-    grid-template-columns: 1fr;
-  }
-  .glance-cell {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  }
+  .primary-nav.open { display: flex; }
+  .primary-nav a.nav-cta { text-align: center; }
+  .registrar-panel, .transcript { padding: 18px 16px; }
+  .meta-grid { grid-template-columns: 1fr; }
+  .search-form { flex-direction: column; }
+}
+
+@media print {
+  body { background: #FFFFFF; }
+  .utility-bar, .masthead, .page-banner, .no-print, .site-footer { display: none !important; }
+  .section { border: none; padding: 0; background: #FFFFFF !important; }
+  .registrar-panel, .transcript { border: none; padding: 0; background: #FFFFFF; }
+  .diploma-preview { display: none !important; }
 }

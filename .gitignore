@@ -1,6 +1,5 @@
 node_modules/
 dist/
+local-diplomas/
 .env
-.wrangler/
-cloudflared.exe
 *.log
