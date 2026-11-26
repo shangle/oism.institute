@@ -1,5 +1,5 @@
 /**
- * Omega Institute of Sovereign Mastery — Static Site Build (`build-static.js`)
+ * Omega Institute for Study and Mentorship: Static Site Build (`build-static.js`)
  * Copies `public/` into `dist/` and prepares GitHub Pages metadata files.
  */
 

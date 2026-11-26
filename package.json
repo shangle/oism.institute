@@ -1,7 +1,7 @@
 {
   "name": "oism-institute",
-  "version": "2.0.0",
-  "description": "Omega Institute of Sovereign Mastery — Institutional Website & Registrar Verification Portal",
+  "version": "2.1.0",
+  "description": "Omega Institute for Study and Mentorship — Institutional Website & Registrar Verification",
   "main": "scripts/serve.js",
   "scripts": {
     "start": "node scripts/serve.js",
@@ -10,9 +10,9 @@
   },
   "keywords": [
     "omega-institute",
-    "academic-registry",
+    "academic-registrar",
     "higher-education"
   ],
-  "author": "Omega Institute of Sovereign Mastery",
+  "author": "Omega Institute for Study and Mentorship",
   "license": "UNLICENSED"
 }

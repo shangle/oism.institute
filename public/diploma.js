@@ -1,16 +1,12 @@
 /**
- * OISM.institute — Engraved University Diploma & ISO/IEC 18004 QR Renderer
- * Renders an 11" x 8.5" archival parchment diploma (2200 x 1700 px) with a real
- * scannable Version 4-L QR code encoding the Registrar verification URL.
+ * The Omega Institute — Archival Diploma & ISO/IEC 18004 QR Code Renderer
+ * Renders an 11" x 8.5" (2200 x 1700 px) parchment diploma with a real
+ * scannable Version 4-L QR code pointing to https://oism.institute/registrar/.
  */
 
 (function (root) {
   "use strict";
 
-  // --------------------------------------------------------------------------
-  // Self-Contained ISO/IEC 18004 QR Code Encoder (Version 4-L, 33x33, Byte Mode)
-  // Supports up to 78 UTF-8 bytes in a single Reed-Solomon block (80 data + 20 EC).
-  // --------------------------------------------------------------------------
   const GF_EXP = new Uint8Array(512);
   const GF_LOG = new Uint8Array(256);
   (function initGaloisField() {
@@ -84,12 +80,11 @@
   }
 
   function generateQrMatrix(text) {
-    const size = 33; // Version 4
+    const size = 33;
     const dataCap = 80;
     const ecCount = 20;
     const rawBytes = encodeUtf8Bytes(String(text)).slice(0, 78);
 
-    // Build bit stream: Mode 0100 (4 bits) + Length (8 bits) + Payload + Terminator
     const bits = [];
     function pushBits(val, len) {
       for (let i = len - 1; i >= 0; i--) {
@@ -124,9 +119,8 @@
     for (const cw of allCodewords) {
       for (let b = 7; b >= 0; b--) streamBits.push((cw >> b) & 1);
     }
-    for (let i = 0; i < 7; i++) streamBits.push(0); // Version 4 has 7 remainder bits
+    for (let i = 0; i < 7; i++) streamBits.push(0);
 
-    // Initialize 33x33 matrix: null = free data module, 0/1 = dark/light function pattern
     const grid = Array.from({ length: size }, () => new Array(size).fill(null));
     const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
 
@@ -155,7 +149,6 @@
     placeFinder(0, size - 7);
     placeFinder(size - 7, 0);
 
-    // Alignment pattern for Version 4 at (26, 26)
     for (let dr = -2; dr <= 2; dr++) {
       for (let dc = -2; dc <= 2; dc++) {
         const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
@@ -163,16 +156,12 @@
       }
     }
 
-    // Timing patterns (row 6 and col 6)
     for (let i = 8; i <= size - 9; i++) {
       setFunc(6, i, i % 2 === 0);
       setFunc(i, 6, i % 2 === 0);
     }
-
-    // Dark module at (4*4 + 9, 8) = (25, 8)
     setFunc(25, 8, true);
 
-    // Reserve format info coordinates
     const fmtCoordsA = [
       [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
       [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
@@ -186,11 +175,10 @@
       grid[r][c] = 0;
     }
 
-    // Place data bits in zig-zag order
     let bitIdx = 0;
     let upward = true;
     for (let rightCol = size - 1; rightCol > 0; rightCol -= 2) {
-      if (rightCol === 6) rightCol--; // Skip vertical timing strip
+      if (rightCol === 6) rightCol--;
       for (let i = 0; i < size; i++) {
         const r = upward ? size - 1 - i : i;
         for (let offset = 0; offset < 2; offset++) {
@@ -204,7 +192,6 @@
       upward = !upward;
     }
 
-    // Evaluate all 8 mask patterns and pick lowest penalty per ISO/IEC 18004
     function applyMask(maskId) {
       const m = grid.map((row) => row.slice());
       for (let r = 0; r < size; r++) {
@@ -224,7 +211,7 @@
           if (inv) m[r][c] ^= 1;
         }
       }
-      const fmt = computeFormatBits(0b01, maskId); // EC Level L = 01
+      const fmt = computeFormatBits(0b01, maskId);
       for (let i = 0; i < 15; i++) {
         const bit = (fmt >> (14 - i)) & 1;
         const [ra, ca] = fmtCoordsA[i];
@@ -278,11 +265,11 @@
 
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(x, y, boxSize, boxSize);
-    ctx.strokeStyle = "#C9C0AE";
+    ctx.strokeStyle = "#CFC7B6";
     ctx.lineWidth = 2;
     ctx.strokeRect(x, y, boxSize, boxSize);
 
-    ctx.fillStyle = "#0F2537";
+    ctx.fillStyle = "#182B49";
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) {
         if (matrix[r][c] === 1) {
@@ -297,10 +284,7 @@
     }
   }
 
-  // --------------------------------------------------------------------------
-  // Engraved Archival Diploma Renderer (11" x 8.5" Landscape @ 200 DPI)
-  // --------------------------------------------------------------------------
-  async function drawArchivalDiplomaCanvas(canvas, cred) {
+  async function drawArchivalDiplomaCanvas(canvas, rec) {
     if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
       try { await document.fonts.ready; } catch (e) {}
     }
@@ -309,137 +293,96 @@
     canvas.width = 2200;
     canvas.height = 1700;
 
-    const serialId = cred.serial_id || "OISM-2026-0118";
-    const recipientName = cred.recipient_name || "";
-    const fullTitle = cred.full_formatted_title || recipientName;
-    const degreeTitle = cred.degree_title || "Doctor of Philosophy, honoris causa";
-    const fieldCitation = cred.field_of_citation || "Interdisciplinary Systems Strategy, Applied Philosophy & Institutional Governance";
-    const postNominals = cred.post_nominals || "Ph.D. (h.c.), D.S.M., FOI, CSA, OMP";
-    const session = cred.session || "Spring Convocation 2026";
-    const issuedDate = String(cred.issued_at || "").slice(0, 10);
-    const verifyUrl = `https://oism.institute/verify/?id=${serialId}`;
+    const recordId = rec.record_id || "OISM-2026-0118";
+    const recipientName = rec.recipient_name || "";
+    const degreeAbbr = rec.degree_abbr || "L.H.D.";
+    const dateDisplay = rec.date_display || rec.date_iso || "May 16, 2026";
+    const verifyUrl = `https://oism.institute/registrar/?id=${recordId}`;
 
-    // 1. Warm Cotton Parchment Surface
+    // Cotton parchment surface
     const bg = ctx.createRadialGradient(1100, 850, 120, 1100, 850, 1380);
-    bg.addColorStop(0, "#FCFBF7");
-    bg.addColorStop(0.65, "#F8F4EC");
-    bg.addColorStop(1, "#EFE8D8");
+    bg.addColorStop(0, "#FDFCF8");
+    bg.addColorStop(0.7, "#F8F5EE");
+    bg.addColorStop(1, "#EFEADE");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 2200, 1700);
 
-    // Subtle paper grain border frame
-    ctx.strokeStyle = "#0F2537";
-    ctx.lineWidth = 10;
-    ctx.strokeRect(64, 64, 2072, 1572);
+    // Classic double border
+    ctx.strokeStyle = "#182B49";
+    ctx.lineWidth = 9;
+    ctx.strokeRect(72, 72, 2056, 1556);
 
-    ctx.strokeStyle = "#9A7D46";
-    ctx.lineWidth = 3.5;
-    ctx.strokeRect(86, 86, 2028, 1528);
+    ctx.strokeStyle = "#997B44";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(92, 92, 2016, 1516);
 
-    ctx.strokeStyle = "#0F2537";
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(98, 98, 2004, 1504);
-
-    // Classic corner ornaments
-    [
-      [98, 98, 1, 1],
-      [2102, 98, -1, 1],
-      [98, 1602, 1, -1],
-      [2102, 1602, -1, -1]
-    ].forEach(([cx, cy, dx, dy]) => {
-      ctx.strokeStyle = "#9A7D46";
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(cx, cy, dx * 42, dy * 42);
-      ctx.fillStyle = "#0F2537";
-      ctx.fillRect(cx + dx * 13, cy + dy * 13, dx * 16, dy * 16);
-    });
-
-    // 2. Engraved Latin & English Institution Header
+    // Header
     ctx.textAlign = "center";
-    ctx.fillStyle = "#9A7D46";
-    ctx.font = "700 22px 'Source Sans 3', sans-serif";
-    ctx.fillText("OMEGA INSTITUTUM   \u2022   SAPIENTIA, AUTONOMIA, MAGISTERIUM", 1100, 180);
-
-    ctx.fillStyle = "#0F2537";
+    ctx.fillStyle = "#182B49";
     ctx.font = "700 54px 'Libre Baskerville', Georgia, serif";
-    ctx.fillText("OMEGA INSTITUTE OF SOVEREIGN MASTERY", 1100, 255);
+    ctx.fillText("OMEGA INSTITUTE FOR STUDY AND MENTORSHIP", 1100, 240);
 
-    ctx.strokeStyle = "#9A7D46";
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#997B44";
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(460, 294);
-    ctx.lineTo(1740, 294);
+    ctx.moveTo(520, 286);
+    ctx.lineTo(1680, 286);
     ctx.stroke();
 
-    // 3. Formal Latin & Academic Proclamation
-    ctx.fillStyle = "#3B444E";
-    ctx.font = "italic 30px 'EB Garamond', Georgia, serif";
-    ctx.fillText("Omnibus ad quos hae litterae pervenerint, Salutem.", 1100, 360);
-
-    ctx.fillStyle = "#2B323A";
-    ctx.font = "28px 'EB Garamond', Georgia, serif";
+    // Formal conferral language in plain American academic English
+    ctx.fillStyle = "#343B42";
+    ctx.font = "30px 'Libre Baskerville', Georgia, serif";
     ctx.fillText(
-      "By authority of the Board of Regents and upon recommendation of the Academic Senate,",
+      "On the recommendation of the Academic Committee and by authority of the Board of Trustees,",
       1100,
-      422
+      390
     );
     ctx.fillText(
-      "in recognition of distinguished independent scholarship, leadership, and interdisciplinary synthesis,",
+      "the Omega Institute for Study and Mentorship hereby confers upon",
       1100,
-      462
+      442
     );
-    ctx.fillText("the Omega Institute of Sovereign Mastery has conferred upon", 1100, 502);
 
-    // 4. Recipient Name
-    ctx.fillStyle = "#0F2537";
-    ctx.font = "700 64px 'Libre Baskerville', Georgia, serif";
-    ctx.fillText(recipientName, 1100, 608);
+    ctx.fillStyle = "#182B49";
+    ctx.font = "700 68px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText(recipientName, 1100, 566);
 
-    ctx.fillStyle = "#5E6873";
-    ctx.font = "600 24px 'Source Sans 3', sans-serif";
-    ctx.fillText(fullTitle, 1100, 658);
+    ctx.fillStyle = "#343B42";
+    ctx.font = "italic 30px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText("the honorary degree of", 1100, 646);
 
-    // 5. Conferred Degree & Field of Citation
-    ctx.fillStyle = "#2B323A";
-    ctx.font = "italic 28px 'EB Garamond', Georgia, serif";
+    ctx.fillStyle = "#182B49";
+    ctx.font = "700 50px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText("DOCTOR OF HUMANE LETTERS", 1100, 738);
+
+    ctx.fillStyle = "#7A1F2B";
+    ctx.font = "italic 30px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText(`honoris causa (${degreeAbbr})`, 1100, 796);
+
+    ctx.fillStyle = "#343B42";
+    ctx.font = "27px 'Source Sans 3', sans-serif";
     ctx.fillText(
-      "the honorary degree and academic distinctions hereinafter recorded:",
+      "in recognition of leadership in independent study and public writing.",
       1100,
-      718
+      878
     );
 
-    ctx.fillStyle = "#0F2537";
-    ctx.font = "700 44px 'Libre Baskerville', Georgia, serif";
-    ctx.fillText(degreeTitle.toUpperCase(), 1100, 792);
+    ctx.fillStyle = "#4A525A";
+    ctx.font = "25px 'Source Sans 3', sans-serif";
+    ctx.fillText(`Given on ${dateDisplay}.`, 1100, 940);
 
-    ctx.fillStyle = "#3B444E";
-    ctx.font = "italic 29px 'EB Garamond', Georgia, serif";
-    ctx.fillText(`in ${fieldCitation}`, 1100, 842);
-
-    ctx.fillStyle = "#7C2529";
-    ctx.font = "700 22px 'Source Sans 3', sans-serif";
-    ctx.fillText(`CONFERRED CITATIONS & DESIGNATIONS:   ${postNominals}`, 1100, 898);
-
-    ctx.fillStyle = "#3B444E";
-    ctx.font = "25px 'EB Garamond', Georgia, serif";
-    ctx.fillText(
-      `Given at Convocation during ${session}, on the date ${issuedDate}, with all honors and privileges thereto appertaining.`,
-      1100,
-      956
-    );
-
-    // 6. Embossed Gold Institutional Seal (Bottom Center)
+    // Restrained gold circular seal
     const sealX = 1100;
-    const sealY = 1215;
-    const outerR = 132;
+    const sealY = 1210;
+    const outerR = 124;
     ctx.save();
     ctx.translate(sealX, sealY);
 
-    ctx.fillStyle = "#B89752";
-    const teeth = 48;
+    ctx.fillStyle = "#B49451";
+    const teeth = 44;
     ctx.beginPath();
     for (let i = 0; i < teeth * 2; i++) {
-      const r = i % 2 === 0 ? outerR : outerR - 11;
+      const r = i % 2 === 0 ? outerR : outerR - 9;
       const angle = (i * Math.PI) / teeth;
       const sx = Math.cos(angle) * r;
       const sy = Math.sin(angle) * r;
@@ -449,32 +392,32 @@
     ctx.closePath();
     ctx.fill();
 
-    const sealGrad = ctx.createLinearGradient(-105, -105, 105, 105);
-    sealGrad.addColorStop(0, "#DFC586");
-    sealGrad.addColorStop(0.5, "#B6934C");
-    sealGrad.addColorStop(1, "#8A6A2E");
+    const sealGrad = ctx.createLinearGradient(-100, -100, 100, 100);
+    sealGrad.addColorStop(0, "#DEC68C");
+    sealGrad.addColorStop(0.5, "#B2914C");
+    sealGrad.addColorStop(1, "#8A6C32");
     ctx.fillStyle = sealGrad;
     ctx.beginPath();
-    ctx.arc(0, 0, outerR - 17, 0, Math.PI * 2);
+    ctx.arc(0, 0, outerR - 15, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = "#0F2537";
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#182B49";
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.arc(0, 0, outerR - 24, 0, Math.PI * 2);
+    ctx.arc(0, 0, outerR - 22, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(0, 0, outerR - 52, 0, Math.PI * 2);
+    ctx.arc(0, 0, outerR - 48, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.fillStyle = "#0F2537";
-    ctx.font = "700 64px 'Libre Baskerville', Georgia, serif";
-    ctx.fillText("\u03A9", 0, 22);
+    ctx.fillStyle = "#182B49";
+    ctx.font = "700 60px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText("\u03A9", 0, 21);
 
     function drawArcText(str, radius, centerAngle, stepAngle, inward) {
-      ctx.font = "700 12px 'Source Sans 3', sans-serif";
+      ctx.font = "700 11px 'Source Sans 3', sans-serif";
       const startAngle = centerAngle - ((str.length - 1) * stepAngle) / 2;
       for (let i = 0; i < str.length; i++) {
         const a = inward ? centerAngle + ((str.length - 1) / 2 - i) * stepAngle : startAngle + i * stepAngle;
@@ -484,103 +427,72 @@
         ctx.restore();
       }
     }
-    drawArcText("SIGILLUM INSTITUTI OMEGA", outerR - 39, -Math.PI / 2, 0.11, false);
-    drawArcText("SAPIENTIA \u2022 AUTONOMIA \u2022 MAGISTERIUM", outerR - 39, Math.PI / 2, 0.088, true);
+    drawArcText("OMEGA INSTITUTE FOR STUDY", outerR - 36, -Math.PI / 2, 0.11, false);
+    drawArcText("& MENTORSHIP", outerR - 36, Math.PI / 2, 0.12, true);
     ctx.restore();
 
-    // 7. Neutral Institutional Signatures (Never Recipient's Name)
-    ctx.strokeStyle = "#0F2537";
-    ctx.lineWidth = 2.5;
+    // Clean blank signature lines
+    ctx.strokeStyle = "#182B49";
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(230, 1245);
+    ctx.moveTo(250, 1245);
     ctx.lineTo(790, 1245);
     ctx.stroke();
 
-    ctx.fillStyle = "#1D242B";
-    ctx.font = "italic 34px 'EB Garamond', Georgia, serif";
-    ctx.fillText("Pro Senatu Academico", 510, 1222);
-    ctx.font = "700 19px 'Libre Baskerville', Georgia, serif";
-    ctx.fillStyle = "#0F2537";
-    ctx.fillText("CHAIR OF THE ACADEMIC SENATE", 510, 1282);
-    ctx.fillStyle = "#5E6873";
-    ctx.font = "16px 'Source Sans 3', sans-serif";
-    ctx.fillText("Omega Institute of Sovereign Mastery", 510, 1309);
+    ctx.fillStyle = "#182B49";
+    ctx.font = "700 18px 'Source Sans 3', sans-serif";
+    ctx.fillText("CHAIR, BOARD OF TRUSTEES", 520, 1280);
 
-    ctx.strokeStyle = "#0F2537";
-    ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(1410, 1245);
-    ctx.lineTo(1970, 1245);
+    ctx.lineTo(1950, 1245);
     ctx.stroke();
 
-    ctx.fillStyle = "#1D242B";
-    ctx.font = "italic 34px 'EB Garamond', Georgia, serif";
-    ctx.fillText("Registrum Archivi", 1690, 1222);
-    ctx.font = "700 19px 'Libre Baskerville', Georgia, serif";
-    ctx.fillStyle = "#0F2537";
-    ctx.fillText("REGISTRAR OF THE INSTITUTE", 1690, 1282);
-    ctx.fillStyle = "#5E6873";
-    ctx.font = "16px 'Source Sans 3', sans-serif";
-    ctx.fillText("Office of the Registrar & Permanent Archives", 1690, 1309);
+    ctx.fillText("SECRETARY & REGISTRAR", 1680, 1280);
 
-    // 8. Real Scannable ISO QR Code & Discreet Verification Footer
-    drawQrOnCanvas(ctx, verifyUrl, 170, 1372, 164);
+    // Scannable QR Code & Discreet Verification Line
+    drawQrOnCanvas(ctx, verifyUrl, 170, 1380, 164);
 
     ctx.textAlign = "left";
-    ctx.fillStyle = "#0F2537";
-    ctx.font = "700 17px 'Source Sans 3', sans-serif";
-    ctx.fillText(`OFFICIAL REGISTRAR RECORD: ${serialId}`, 368, 1418);
-
-    ctx.fillStyle = "#3B444E";
-    ctx.font = "16px 'Source Sans 3', sans-serif";
-    ctx.fillText(`Verification Portal: ${verifyUrl}`, 368, 1450);
-
-    ctx.fillStyle = "#5E6873";
-    ctx.font = "14px 'Source Sans 3', sans-serif";
-    ctx.fillText(
-      "Conferred honoris causa by an independent philosophical society and learned collegium.",
-      368,
-      1488
-    );
-    ctx.fillText(
-      "Honorary & philosophical citations; not a state-licensed clinical, medical, or statutory degree.",
-      368,
-      1512
-    );
+    ctx.fillStyle = "#4A525A";
+    ctx.font = "600 16px 'Source Sans 3', sans-serif";
+    ctx.fillText(`Record No. ${recordId}`, 362, 1445);
+    ctx.font = "15px 'Source Sans 3', sans-serif";
+    ctx.fillText("Verify at oism.institute/registrar", 362, 1475);
   }
 
-  function downloadDiplomaPNG(cred) {
+  function downloadDiplomaPNG(rec) {
     const canvas = document.createElement("canvas");
-    drawArchivalDiplomaCanvas(canvas, cred).then(() => {
+    drawArchivalDiplomaCanvas(canvas, rec).then(() => {
       const link = document.createElement("a");
-      const safeId = String(cred.serial_id || "OISM-Record").replace(/[^a-zA-Z0-9_-]/g, "-");
+      const safeId = String(rec.record_id || "OISM-Record").replace(/[^a-zA-Z0-9_-]/g, "-");
       link.download = `${safeId}-Diploma.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
     });
   }
 
-  function openPrintReadyPDFWindow(cred) {
+  function openPrintReadyPDFWindow(rec) {
     const canvas = document.createElement("canvas");
-    drawArchivalDiplomaCanvas(canvas, cred).then(() => {
+    drawArchivalDiplomaCanvas(canvas, rec).then(() => {
       const dataUrl = canvas.toDataURL("image/png");
       const win = window.open("", "_blank");
       if (!win) {
-        downloadDiplomaPNG(cred);
+        downloadDiplomaPNG(rec);
         return;
       }
       win.document.write(`<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Archival Diploma — ${cred.recipient_name || "Fellow"} (${cred.serial_id || ""})</title>
+  <title>Diploma Facsimile: ${rec.recipient_name || "Recipient"} (${rec.record_id || ""})</title>
   <style>
     @page { size: 11in 8.5in landscape; margin: 0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #1c242b; display: flex; flex-direction: column; align-items: center; min-height: 100vh; font-family: system-ui, sans-serif; }
-    .toolbar { width: 100%; background: #091926; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #9A7D46; font-size: 13px; }
-    .toolbar button { background: #9A7D46; color: #fff; border: none; padding: 8px 16px; font-weight: 600; cursor: pointer; border-radius: 2px; }
-    .toolbar a { color: #E2CFA8; margin-left: 14px; font-weight: 600; text-decoration: none; }
+    body { background: #22262a; display: flex; flex-direction: column; align-items: center; min-height: 100vh; font-family: system-ui, sans-serif; }
+    .toolbar { width: 100%; background: #101E34; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #997B44; font-size: 13px; }
+    .toolbar button { background: #997B44; color: #fff; border: none; padding: 8px 16px; font-weight: 600; cursor: pointer; border-radius: 2px; }
+    .toolbar a { color: #E7D9BC; margin-left: 14px; font-weight: 600; text-decoration: none; }
     img { width: min(94vw, 1100px); height: auto; margin: 24px auto; background: #fff; box-shadow: 0 18px 48px rgba(0,0,0,0.45); }
     @media print {
       body { background: #fff; }
@@ -591,13 +503,13 @@
 </head>
 <body>
   <div class="toolbar">
-    <span>Omega Institute of Sovereign Mastery &mdash; Archival Diploma Facsimile (${cred.serial_id || ""})</span>
+    <span>Omega Institute for Study and Mentorship: Record ${rec.record_id || ""}</span>
     <div>
-      <button type="button" onclick="window.print()">Print / Save as 11&times;8.5 PDF</button>
-      <a href="${dataUrl}" download="${cred.serial_id || "OISM"}-Diploma.png">Download PNG</a>
+      <button type="button" onclick="window.print()">Print / Save as 11x8.5 PDF</button>
+      <a href="${dataUrl}" download="${rec.record_id || "OISM"}-Diploma.png">Download PNG</a>
     </div>
   </div>
-  <img src="${dataUrl}" alt="Archival Diploma" />
+  <img src="${dataUrl}" alt="Diploma Facsimile" />
 </body>
 </html>`);
       win.document.close();
